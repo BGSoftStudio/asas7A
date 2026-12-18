@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengumuman Peringkat Hasil ASAS Semester Gasal - Kelas 7A</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="hero">
+      <div class="badge-top">Semester Gasal • TA 2026/2027</div>
+      <h1>Pengumuman Peringkat Hasil ASAS</h1>
+      <p class="subtitle">Asesmen Sumatif Akhir Semester Gasal — <strong>Kelas 7A</strong></p>
+    </header>
+
+    <!-- Konten Utama -->
+    <main>
+      <!-- Kotak Pencarian -->
+      <section class="card search-card">
+        <label for="searchInput" class="input-label">Cek Hasil Belajar Siswa</label>
+        <p class="input-hint">Masukkan <strong>NISN</strong> atau <strong>Nama Lengkap</strong> siswa untuk melihat rincian nilai.</p>
+        
+        <form id="searchForm" class="search-form" autocomplete="off">
+          <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Contoh: 0012345678 atau Budi" 
+            required
+          >
+          <button type="submit" class="btn-primary">Lihat Hasil Peringkat</button>
+        </form>
+        <p id="errorMessage" class="error-message hidden" role="alert"></p>
+      </section>
+
+      <!-- Area Hasil (Tampil setelah dicari) -->
+      <section id="resultSection" class="card result-card hidden" aria-live="polite">
+        <div class="result-header">
+          <div>
+            <h2 id="resNama">-</h2>
+            <p class="meta-info">NISN: <span id="resNisn">-</span> | Kelas: <span id="resKelas">7A</span></p>
+          </div>
+          <div id="resStatusBadge" class="status-badge">-</div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-box">
+            <span class="summary-label">Rata-rata</span>
+            <strong id="resRata" class="summary-value">0</strong>
+          </div>
+          <div class="summary-box">
+            <span class="summary-label">Predikat</span>
+            <strong id="resPredikat" class="summary-value">-</strong>
+          </div>
+          <div class="summary-box">
+            <span class="summary-label">Kehadiran</span>
+            <strong id="resHadir" class="summary-value">-</strong>
+          </div>
+        </div>
+
+        <h3 class="table-title">Rincian Nilai Mata Pelajaran</h3>
+        <div class="table-responsive">
+          <table class="nilai-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Mata Pelajaran</th>
+                <th>Nilai</th>
+                <th>Keterangan</th>
+              </tr>
+            </thead>
+            <tbody id="resTableBody">
+              <!-- Diisi otomatis oleh JavaScript -->
+            </tbody>
+          </table>
+        </div>
+
+        <div id="resCatatan" class="note-box"></div>
+
+        <button type="button" id="resetBtn" class="btn-secondary">Cari Siswa Lain</button>
+      </section>
+
+      <!-- Catatan Jadwal Libur -->
+      <aside class="card holiday-card">
+        <div class="holiday-badge">📅 Informasi Penting</div>
+        <h2 class="holiday-title">Catatan Jadwal Libur</h2>
+        <p class="holiday-desc">
+          Libur sekolah dimulai tanggal <strong>21 Desember 2026</strong> sampai tanggal <strong>1 Januari 2027</strong>. 
+          Masuk kembali tanggal <strong>3 Januari 2027</strong>.
+        </p>
+        <p class="holiday-quote">
+          “Tetap semangat belajar, jangan lupa sholat, dan selamat berlibur.”
+        </p>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 Wali Kelas 7A • Sistem Informasi Pengumuman ASAS</p>
+      <p class="footer-note">Catatan: Jika ada perbedaan data nilai, silakan hubungi wali kelas.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
