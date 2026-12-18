@@ -4,10 +4,400 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pengumuman Peringkat Hasil ASAS Semester Gasal - Kelas 7A</title>
-  <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --warning-bg: #fef3c7;
+      --warning-text: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --radius: 16px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(244, 247, 251, 0.45), rgba(244, 247, 251, 0.55)),
+        url('asset/bg.jpeg'); /* Untuk Google Sites, ganti dengan link URL gambar direct atau hapus baris ini */
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 24px 16px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .hero {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Card (Glassmorphism ringan) */
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      margin-bottom: 20px;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .input-hint {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .search-form {
+      display: flex;
+      gap: 10px;
+    }
+
+    .search-form input {
+      flex: 1;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #ffffff;
+    }
+
+    .search-form input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 22px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      margin-top: 20px;
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .error-message {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* Result Section */
+    .result-card {
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .result-header h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .meta-info {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .status-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-tuntas {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .status-remidi {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .summary-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .summary-label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .summary-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .table-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .nilai-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .nilai-table th,
+    .nilai-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nilai-table th {
+      background: #f8fafc;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .nilai-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .ekstra-box {
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-left: 4px solid #64748b;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    .note-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: #1e3a8a;
+      line-height: 1.65;
+    }
+
+    /* Catatan Jadwal Libur */
+    .holiday-card {
+      background: linear-gradient(135deg, rgba(240, 253, 244, 0.95) 0%, rgba(255, 255, 255, 0.95) 100%);
+      border: 1px solid #bbf7d0;
+      border-left: 5px solid #16a34a;
+      text-align: center;
+      padding: 24px 20px;
+    }
+
+    .holiday-badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .holiday-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #14532d;
+      margin-bottom: 10px;
+    }
+
+    .holiday-desc {
+      font-size: 0.95rem;
+      color: #334155;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+
+    .holiday-quote {
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #166534;
+      background: #ffffff;
+      border: 1px dashed #86efac;
+      padding: 8px 16px;
+      border-radius: 10px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 28px;
+    }
+
+    .footer-note {
+      margin-top: 4px;
+      font-size: 0.8rem;
+    }
+
+    /* Responsif untuk layar HP */
+    @media (max-width: 540px) {
+      .search-form {
+        flex-direction: column;
+      }
+      .result-header {
+        flex-direction: column;
+      }
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.55rem;
+      }
+    }
+  </style>
 </head>
 <body>
   <div class="container">
@@ -15,7 +405,7 @@
     <header class="hero">
       <div class="badge-top">Semester Gasal • TA 2026/2027</div>
       <h1>Pengumuman Peringkat Hasil ASAS</h1>
-      <p class="subtitle">Asesmen Sumatif Akhir Semester Gasal — <strong>Kelas 7A</strong></p>
+      <p class="subtitle">SMP Muhammadiyah 3 Yogyakarta — <strong>Kelas 7A</strong></p>
     </header>
 
     <!-- Konten Utama -->
@@ -23,13 +413,16 @@
       <!-- Kotak Pencarian -->
       <section class="card search-card">
         <label for="searchInput" class="input-label">Cek Hasil Belajar Siswa</label>
-        <p class="input-hint">Masukkan <strong>NISN</strong> atau <strong>Nama Lengkap</strong> siswa untuk melihat rincian nilai.</p>
+        <p class="input-hint">Masukkan <strong>NISN</strong> (10 digit angka) siswa untuk melihat rincian nilai dan peringkat.</p>
         
         <form id="searchForm" class="search-form" autocomplete="off">
           <input 
             type="text" 
             id="searchInput" 
-            placeholder="Contoh: 0012345678 atau Budi" 
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="10"
+            placeholder="Contoh: 0131881218" 
             required
           >
           <button type="submit" class="btn-primary">Lihat Hasil Peringkat</button>
@@ -49,7 +442,11 @@
 
         <div class="summary-grid">
           <div class="summary-box">
-            <span class="summary-label">Rata-rata</span>
+            <span class="summary-label">Peringkat Kelas</span>
+            <strong id="resRanking" class="summary-value">-</strong>
+          </div>
+          <div class="summary-box">
+            <span class="summary-label">Rata-rata Nilai</span>
             <strong id="resRata" class="summary-value">0</strong>
           </div>
           <div class="summary-box">
@@ -57,7 +454,7 @@
             <strong id="resPredikat" class="summary-value">-</strong>
           </div>
           <div class="summary-box">
-            <span class="summary-label">Kehadiran</span>
+            <span class="summary-label">Ketidakhadiran</span>
             <strong id="resHadir" class="summary-value">-</strong>
           </div>
         </div>
@@ -79,6 +476,9 @@
           </table>
         </div>
 
+        <h3 class="table-title" style="margin-top: 20px;">Ekstrakurikuler</h3>
+        <div id="resEkstra" class="ekstra-box">-</div>
+
         <div id="resCatatan" class="note-box"></div>
 
         <button type="button" id="resetBtn" class="btn-secondary">Cari Siswa Lain</button>
@@ -90,7 +490,7 @@
         <h2 class="holiday-title">Catatan Jadwal Libur</h2>
         <p class="holiday-desc">
           Libur sekolah dimulai tanggal <strong>21 Desember 2026</strong> sampai tanggal <strong>1 Januari 2027</strong>. 
-          Masuk kembali tanggal <strong>3 Januari 2027</strong>.
+          Masuk kembali tanggal <strong>4 Januari 2027</strong>.
         </p>
         <p class="holiday-quote">
           “Tetap semangat belajar, jangan lupa sholat, dan selamat berlibur.”
@@ -99,11 +499,151 @@
     </main>
 
     <footer class="footer">
-      <p>&copy; 2026 Wali Kelas 7A • Sistem Informasi Pengumuman ASAS</p>
+      <p>&copy; 2026 Wali Kelas 7A • SMP Muhammadiyah 3 Yogyakarta</p>
       <p class="footer-note">Catatan: Jika ada perbedaan data nilai, silakan hubungi wali kelas.</p>
     </footer>
   </div>
 
-  <script src="script.js"></script>
+  <script>
+    // Batas Ketuntasan (KKM / KKTP)
+    const KKM = 75;
+
+    // DATABASE SISWA KELAS 7A (33 Siswa + Catatan terbaru dari PDF)
+    const dataSiswa = [
+      {"nisn":"0139941285","nis":"15040","nama":"ALFIAN AZIZ WICAKSANA","kelas":"7A","ranking":27,"rataRata":83.27,"sakit":0,"izin":0,"alpa":0,"kehadiran":"S:0 I:0 A:0","ekstra":[{"nama":"Badminton","nilai":"SB"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Memiliki potensi diri yang baik. Terus tingkatkan rasa percaya diri dan kemampuan bersosialisasi dengan lingkungan sekitar.","nilai":[{"mapel":"PAI","skor":85},{"mapel":"PP","skor":83},{"mapel":"Bahasa Indonesia","skor":85},{"mapel":"Matematika","skor":85},{"mapel":"IPA","skor":87},{"mapel":"IPS","skor":80},{"mapel":"Bahasa Inggris","skor":85},{"mapel":"PJOK","skor":78},{"mapel":"Informatika","skor":82},{"mapel":"Prakarya","skor":85},{"mapel":"Bahasa Jawa","skor":81}]},
+      {"nisn":"0139965112","nis":"15042","nama":"ALGHANIYO AVIZA PRIHATSONGKO","kelas":"7A","ranking":29,"rataRata":82.91,"sakit":0,"izin":0,"alpa":0,"kehadiran":"S:0 I:0 A:0","ekstra":[{"nama":"Cinematography","nilai":"SB"},{"nama":"Basket","nilai":"C"},{"nama":"Badminton","nilai":"B"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Memiliki kepribadian yang aktif, ceria, dan senang berinteraksi dengan teman. Perlu lebih bijak dalam bersikap, menjaga ucapan dan tindakan, serta belajar membedakan candaan yang menyenangkan dan yang dapat membuat orang lain tidak nyaman.","nilai":[{"mapel":"PAI","skor":82},{"mapel":"PP","skor":83},{"mapel":"Bahasa Indonesia","skor":85},{"mapel":"Matematika","skor":86},{"mapel":"IPA","skor":88},{"mapel":"IPS","skor":79},{"mapel":"Bahasa Inggris","skor":85},{"mapel":"PJOK","skor":80},{"mapel":"Informatika","skor":80},{"mapel":"Prakarya","skor":85},{"mapel":"Bahasa Jawa","skor":79}]},
+      {"nisn":"0143869518","nis":"15045","nama":"ALIF BAMBANG IKHSANUDIN","kelas":"7A","ranking":32,"rataRata":82.73,"sakit":0,"izin":0,"alpa":0,"kehadiran":"S:0 I:0 A:0","ekstra":[{"nama":"Cinematography","nilai":"SB"},{"nama":"Badminton","nilai":"B"},{"nama":"Pandu Hisbul Wathan","nilai":"B"}],"catatan":"Memiliki kepribadian yang aktif, ceria, dan senang berinteraksi dengan teman. Perlu lebih bijak dalam bersikap, menjaga ucapan dan tindakan, serta belajar membedakan candaan yang menyenangkan dan yang dapat membuat orang lain tidak nyaman.","nilai":[{"mapel":"PAI","skor":83},{"mapel":"PP","skor":81},{"mapel":"Bahasa Indonesia","skor":85},{"mapel":"Matematika","skor":85},{"mapel":"IPA","skor":86},{"mapel":"IPS","skor":80},{"mapel":"Bahasa Inggris","skor":85},{"mapel":"PJOK","skor":81},{"mapel":"Informatika","skor":82},{"mapel":"Prakarya","skor":80},{"mapel":"Bahasa Jawa","skor":82}]},
+      {"nisn":"3139609272","nis":"15067","nama":"ARKAAN MAVENDRA RAMANANDA KUSUMA","kelas":"7A","ranking":21,"rataRata":84.27,"sakit":0,"izin":0,"alpa":0,"kehadiran":"S:0 I:0 A:0","ekstra":[{"nama":"Desain Grafis","nilai":"SB"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Memiliki kemampuan beradaptasi yang perlu terus dikembangkan. Biasakan bersikap sopan, menjaga tutur kata, dan menghargai orang lain dalam pergaulan sehari-hari.","nilai":[{"mapel":"PAI","skor":86},{"mapel":"PP","skor":85},{"mapel":"Bahasa Indonesia","skor":86},{"mapel":"Matematika","skor":85},{"mapel":"IPA","skor":86},{"mapel":"IPS","skor":80},{"mapel":"Bahasa Inggris","skor":85},{"mapel":"PJOK","skor":80},{"mapel":"Informatika","skor":83},{"mapel":"Prakarya","skor":83},{"mapel":"Bahasa Jawa","skor":88}]},
+      {"nisn":"0143895617","nis":"15070","nama":"ARSALAN RIFAT MUKTI","kelas":"7A","ranking":31,"rataRata":82.82,"sakit":1,"izin":0,"alpa":0,"kehadiran":"S:1 I:0 A:0","ekstra":[{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Memiliki perilaku yang santun, mandiri, dan bertanggung jawab dalam menjalankan kewajiban sebagai peserta didik. Mampu menunjukkan sikap menghargai guru dan teman. Terus pertahankan kebiasaan baik tersebut.","nilai":[{"mapel":"PAI","skor":83},{"mapel":"PP","skor":82},{"mapel":"Bahasa Indonesia","skor":85},{"mapel":"Matematika","skor":85},{"mapel":"IPA","skor":89},{"mapel":"IPS","skor":82},{"mapel":"Bahasa Inggris","skor":85},{"mapel":"PJOK","skor":80},{"mapel":"Informatika","skor":80},{"mapel":"Prakarya","skor":81},{"mapel":"Bahasa Jawa","skor":79}]},
+      {"nisn":"3146258610","nis":"15073","nama":"ASHTON ADAM OEZIL HARJIYANTO","kelas":"7A","ranking":14,"rataRata":85.91,"sakit":0,"izin":0,"alpa":0,"kehadiran":"S:0 I:0 A:0","ekstra":[{"nama":"Bahasa Jepang","nilai":"SB"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Memiliki perilaku yang santun, mandiri, dan bertanggung jawab dalam menjalankan kewajiban sebagai peserta didik. Mampu menunjukkan sikap menghargai guru dan teman. Terus pertahankan kebiasaan baik tersebut.","nilai":[{"mapel":"PAI","skor":82},{"mapel":"PP","skor":88},{"mapel":"Bahasa Indonesia","skor":86},{"mapel":"Matematika","skor":87},{"mapel":"IPA","skor":91},{"mapel":"IPS","skor":88},{"mapel":"Bahasa Inggris","skor":91},{"mapel":"PJOK","skor":82},{"mapel":"Informatika","skor":81},{"mapel":"Prakarya","skor":88},{"mapel":"Bahasa Jawa","skor":81}]},
+      {"nisn":"3144331376","nis":"15077","nama":"ATHAYA RANA NABILAH","kelas":"7A","ranking":7,"rataRata":87.55,"sakit":0,"izin":0,"alpa":0,"kehadiran":"S:0 I:0 A:0","ekstra":[{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Menjadi pribadi yang ramah, santun, dan memiliki kepedulian terhadap orang lain. Mampu menghargai perbedaan serta menjaga hubungan baik dengan lingkungan sekitar. Terus pertahankan karakter positif tersebut.","nilai":[{"mapel":"PAI","skor":87},{"mapel":"PP","skor":91},{"mapel":"Bahasa Indonesia","skor":86},{"mapel":"Matematika","skor":89},{"mapel":"IPA","skor":95},{"mapel":"IPS","skor":85},{"mapel":"Bahasa Inggris","skor":88},{"mapel":"PJOK","skor":80},{"mapel":"Informatika","skor":86},{"mapel":"Prakarya","skor":90},{"mapel":"Bahasa Jawa","skor":86}]},
+      {"nisn":"3149009968","nis":"15078","nama":"ATHIRA NAILA HASNA","kelas":"7A","ranking":12,"rataRata":87.0,"sakit":0,"izin":0,"alpa":0,"kehadiran":"S:0 I:0 A:0","ekstra":[{"nama":"Desain Grafis","nilai":"B"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Menunjukkan sikap sopan, rendah hati, dan menghargai orang lain. Diharapkan semakin berani mengekspresikan potensi diri dan berpartisipasi aktif dalam kegiatan bersama.","nilai":[{"mapel":"PAI","skor":85},{"mapel":"PP","skor":89},{"mapel":"Bahasa Indonesia","skor":86},{"mapel":"Matematika","skor":90},{"mapel":"IPA","skor":89},{"mapel":"IPS","skor":88},{"mapel":"Bahasa Inggris","skor":85},{"mapel":"PJOK","skor":80},{"mapel":"Informatika","skor":85},{"mapel":"Prakarya","skor":90},{"mapel":"Bahasa Jawa","skor":90}]},
+      {"nisn":"0138160777","nis":"15081","nama":"AUFA SHAFIY AZIZAN","kelas":"7A","ranking":33,"rataRata":82.09,"sakit":2,"izin":0,"alpa":0,"kehadiran":"S:2 I:0 A:0","ekstra":[{"nama":"Robotic","nilai":"SB"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Terus tingkatkan kemampuan beradaptasi dengan lingkungan dan teman-teman. Biasakan bersikap sopan, menjaga tutur kata, serta menghargai orang lain dalam setiap interaksi.","nilai":[{"mapel":"PAI","skor":82},{"mapel":"PP","skor":82},{"mapel":"Bahasa Indonesia","skor":85},{"mapel":"Matematika","skor":85},{"mapel":"IPA","skor":89},{"mapel":"IPS","skor":79},{"mapel":"Bahasa Inggris","skor":85},{"mapel":"PJOK","skor":78},{"mapel":"Informatika","skor":80},{"mapel":"Prakarya","skor":80},{"mapel":"Bahasa Jawa","skor":78}]},
+      {"nisn":"0143070304","nis":"15085","nama":"AYU DWI NUR ASYRIFAH","kelas":"7A","ranking":15,"rataRata":85.91,"sakit":0,"izin":0,"alpa":0,"kehadiran":"S:0 I:0 A:0","ekstra":[{"nama":"KIR","nilai":"B"},{"nama":"Palang Merah Remaja","nilai":"B"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Menunjukkan sikap percaya diri, komunikatif, dan mampu bekerja sama dengan baik dalam lingkungan sekolah. Memiliki hubungan sosial yang positif dengan teman sebaya. Pertahankan sikap baik dan terus tingkatkan kemampuan diri.","nilai":[{"mapel":"PAI","skor":87},{"mapel":"PP","skor":87},{"mapel":"Bahasa Indonesia","skor":86},{"mapel":"Matematika","skor":88},{"mapel":"IPA","skor":93},{"mapel":"IPS","skor":85},{"mapel":"Bahasa Inggris","skor":85},{"mapel":"PJOK","skor":80},{"mapel":"Informatika","skor":80},{"mapel":"Prakarya","skor":89},{"mapel":"Bahasa Jawa","skor":85}]},
+      {"nisn":"0137541730","nis":"15093","nama":"BIRU MORGAN HERBANTOLO","kelas":"7A","ranking":23,"rataRata":84.09,"sakit":0,"izin":0,"alpa":0,"kehadiran":"S:0 I:0 A:0","ekstra":[{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Menunjukkan sikap sopan dan mampu menghargai orang lain. Diharapkan semakin percaya diri dalam berinteraksi dan membangun hubungan positif dengan teman sebaya.","nilai":[{"mapel":"PAI","skor":82},{"mapel":"PP","skor":84},{"mapel":"Bahasa Indonesia","skor":87},{"mapel":"Matematika","skor":85},{"mapel":"IPA","skor":87},{"mapel":"IPS","skor":81},{"mapel":"Bahasa Inggris","skor":94},{"mapel":"PJOK","skor":79},{"mapel":"Informatika","skor":80},{"mapel":"Prakarya","skor":84},{"mapel":"Bahasa Jawa","skor":82}]},
+      {"nisn":"0146232915","nis":"15094","nama":"CAESAR ABBIZHAFIF TRIMAHENDAR","kelas":"7A","ranking":28,"rataRata":83.0,"sakit":0,"izin":0,"alpa":0,"kehadiran":"S:0 I:0 A:0","ekstra":[{"nama":"Renang","nilai":"SB"},{"nama":"Desain Grafis","nilai":"B"},{"nama":"Pandu Hisbul Wathan","nilai":"B"}],"catatan":"Memiliki kemampuan beradaptasi yang baik dengan lingkungan dan teman-teman. Terus tingkatkan sikap sopan santun, menjaga tutur kata, serta menghargai orang lain dalam setiap interaksi.","nilai":[{"mapel":"PAI","skor":83},{"mapel":"PP","skor":84},{"mapel":"Bahasa Indonesia","skor":86},{"mapel":"Matematika","skor":86},{"mapel":"IPA","skor":86},{"mapel":"IPS","skor":80},{"mapel":"Bahasa Inggris","skor":85},{"mapel":"PJOK","skor":80},{"mapel":"Informatika","skor":83},{"mapel":"Prakarya","skor":81},{"mapel":"Bahasa Jawa","skor":79}]},
+      {"nisn":"0136480330","nis":"15131","nama":"GIBRAN ARRASYID LISTIO","kelas":"7A","ranking":11,"rataRata":87.09,"sakit":0,"izin":0,"alpa":0,"kehadiran":"S:0 I:0 A:0","ekstra":[{"nama":"Badminton","nilai":"SB"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Menunjukkan sikap sopan dan mampu menghargai orang lain. Diharapkan semakin percaya diri dalam berinteraksi dan membangun hubungan positif dengan teman sebaya.","nilai":[{"mapel":"PAI","skor":85},{"mapel":"PP","skor":92},{"mapel":"Bahasa Indonesia","skor":92},{"mapel":"Matematika","skor":86},{"mapel":"IPA","skor":89},{"mapel":"IPS","skor":85},{"mapel":"Bahasa Inggris","skor":85},{"mapel":"PJOK","skor":81},{"mapel":"Informatika","skor":81},{"mapel":"Prakarya","skor":89},{"mapel":"Bahasa Jawa","skor":93}]},
+      {"nisn":"0147367061","nis":"15135","nama":"HAZNA ALMEERA YUSSUFIA","kelas":"7A","ranking":25,"rataRata":83.36,"sakit":1,"izin":0,"alpa":0,"kehadiran":"S:1 I:0 A:0","ekstra":[{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Menunjukkan sikap yang santun dan tidak mudah terlibat dalam konflik dengan teman. Diharapkan semakin terbuka dalam membangun komunikasi dan menjalin pertemanan yang positif.","nilai":[{"mapel":"PAI","skor":88},{"mapel":"PP","skor":82},{"mapel":"Bahasa Indonesia","skor":85},{"mapel":"Matematika","skor":85},{"mapel":"IPA","skor":88},{"mapel":"IPS","skor":84},{"mapel":"Bahasa Inggris","skor":85},{"mapel":"PJOK","skor":78},{"mapel":"Informatika","skor":80},{"mapel":"Prakarya","skor":83},{"mapel":"Bahasa Jawa","skor":79}]},
+      {"nisn":"0139985082","nis":"15137","nama":"HUSSAIN QURRATULAYN PRABHASWARA","kelas":"7A","ranking":13,"rataRata":86.36,"sakit":0,"izin":0,"alpa":0,"kehadiran":"S:0 I:0 A:0","ekstra":[{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Memiliki sikap yang tenang dan tidak banyak melakukan hal yang mengganggu lingkungan sekitar. Perlu meningkatkan partisipasi dan keterlibatan dalam kegiatan pembelajaran maupun kegiatan sekolah.","nilai":[{"mapel":"PAI","skor":86},{"mapel":"PP","skor":94},{"mapel":"Bahasa Indonesia","skor":89},{"mapel":"Matematika","skor":86},{"mapel":"IPA","skor":90},{"mapel":"IPS","skor":85},{"mapel":"Bahasa Inggris","skor":95},{"mapel":"PJOK","skor":80},{"mapel":"Informatika","skor":81},{"mapel":"Prakarya","skor":84},{"mapel":"Bahasa Jawa","skor":80}]},
+      {"nisn":"0133510191","nis":"15140","nama":"IBRAHIM RAYHAAN AL-HIBRIZI","kelas":"7A","ranking":8,"rataRata":87.45,"sakit":0,"izin":0,"alpa":0,"kehadiran":"S:0 I:0 A:0","ekstra":[{"nama":"Basket","nilai":"SB"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Memiliki kepribadian yang baik, sopan, dan menghargai orang lain. Mampu menjaga tutur kata serta menunjukkan perilaku yang mencerminkan nilai-nilai positif dalam kehidupan sehari-hari. Pertahankan akhlak mulia tersebut.","nilai":[{"mapel":"PAI","skor":88},{"mapel":"PP","skor":86},{"mapel":"Bahasa Indonesia","skor":87},{"mapel":"Matematika","skor":87},{"mapel":"IPA","skor":90},{"mapel":"IPS","skor":86},{"mapel":"Bahasa Inggris","skor":94},{"mapel":"PJOK","skor":83},{"mapel":"Informatika","skor":84},{"mapel":"Prakarya","skor":91},{"mapel":"Bahasa Jawa","skor":86}]},
+      {"nisn":"0133099868","nis":"15144","nama":"ISKANDAR ABDULLAH AHMAD ZUHDI","kelas":"7A","ranking":4,"rataRata":88.73,"sakit":1,"izin":0,"alpa":0,"kehadiran":"S:1 I:0 A:0","ekstra":[{"nama":"Public Speaking","nilai":"SB"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Menunjukkan sikap sopan, rendah hati, dan menghargai orang lain. Diharapkan semakin berani mengekspresikan potensi diri dan berpartisipasi aktif dalam kegiatan bersama.","nilai":[{"mapel":"PAI","skor":85},{"mapel":"PP","skor":93},{"mapel":"Bahasa Indonesia","skor":92},{"mapel":"Matematika","skor":89},{"mapel":"IPA","skor":89},{"mapel":"IPS","skor":87},{"mapel":"Bahasa Inggris","skor":96},{"mapel":"PJOK","skor":86},{"mapel":"Informatika","skor":83},{"mapel":"Prakarya","skor":88},{"mapel":"Bahasa Jawa","skor":88}]},
+      {"nisn":"0142743996","nis":"15145","nama":"IZURA KALILA RIFDA","kelas":"7A","ranking":9,"rataRata":87.36,"sakit":0,"izin":0,"alpa":0,"kehadiran":"S:0 I:0 A:0","ekstra":[{"nama":"Palang Merah Remaja","nilai":"B"},{"nama":"Pleton Inti","nilai":"SB"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Menunjukkan potensi diri yang baik. Terus kembangkan penampilan yang sederhana dan sesuai aturan sekolah, serta imbangi dengan tutur kata yang santun, perilaku terpuji, dan sikap menghargai sesama.","nilai":[{"mapel":"PAI","skor":87},{"mapel":"PP","skor":92},{"mapel":"Bahasa Indonesia","skor":85},{"mapel":"Matematika","skor":89},{"mapel":"IPA","skor":87},{"mapel":"IPS","skor":85},{"mapel":"Bahasa Inggris","skor":86},{"mapel":"PJOK","skor":81},{"mapel":"Informatika","skor":85},{"mapel":"Prakarya","skor":93},{"mapel":"Bahasa Jawa","skor":91}]},
+      {"nisn":"0136749021","nis":"15147","nama":"JESICA PUTRI RAHMADHANI","kelas":"7A","ranking":10,"rataRata":87.27,"sakit":0,"izin":0,"alpa":0,"kehadiran":"S:0 I:0 A:0","ekstra":[{"nama":"Palang Merah Remaja","nilai":"B"},{"nama":"Pleton Inti","nilai":"SB"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Memiliki kepribadian yang baik dan mampu menghargai orang lain. Diharapkan lebih terbuka dalam berkomunikasi, meningkatkan kepedulian sosial, serta membangun hubungan positif dengan teman sebaya.","nilai":[{"mapel":"PAI","skor":84},{"mapel":"PP","skor":90},{"mapel":"Bahasa Indonesia","skor":89},{"mapel":"Matematika","skor":89},{"mapel":"IPA","skor":88},{"mapel":"IPS","skor":81},{"mapel":"Bahasa Inggris","skor":91},{"mapel":"PJOK","skor":81},{"mapel":"Informatika","skor":84},{"mapel":"Prakarya","skor":94},{"mapel":"Bahasa Jawa","skor":89}]},
+      {"nisn":"0137797712","nis":"15154","nama":"KANAYA ELVINA SHAFEEYA ARAVAY","kelas":"7A","ranking":2,"rataRata":89.27,"sakit":0,"izin":0,"alpa":0,"kehadiran":"S:0 I:0 A:0","ekstra":[{"nama":"Badminton","nilai":"SB"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Menunjukkan sikap sopan dan mampu menghargai orang lain. Diharapkan semakin percaya diri dalam berinteraksi dan membangun hubungan positif dengan teman sebaya.","nilai":[{"mapel":"PAI","skor":88},{"mapel":"PP","skor":91},{"mapel":"Bahasa Indonesia","skor":91},{"mapel":"Matematika","skor":92},{"mapel":"IPA","skor":92},{"mapel":"IPS","skor":83},{"mapel":"Bahasa Inggris","skor":86},{"mapel":"PJOK","skor":84},{"mapel":"Informatika","skor":87},{"mapel":"Prakarya","skor":94},{"mapel":"Bahasa Jawa","skor":94}]},
+      {"nisn":"0145947611","nis":"15160","nama":"KHANSA QONITAH FAIZASHAKI","kelas":"7A","ranking":6,"rataRata":88.09,"sakit":0,"izin":0,"alpa":0,"kehadiran":"S:0 I:0 A:0","ekstra":[{"nama":"Bahasa Korea","nilai":"SB"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Memiliki sikap yang tenang dan tidak banyak melakukan hal yang mengganggu lingkungan sekitar. Perlu meningkatkan partisipasi dan keterlibatan dalam kegiatan pembelajaran maupun kegiatan sekolah.","nilai":[{"mapel":"PAI","skor":89},{"mapel":"PP","skor":92},{"mapel":"Bahasa Indonesia","skor":93},{"mapel":"Matematika","skor":86},{"mapel":"IPA","skor":91},{"mapel":"IPS","skor":84},{"mapel":"Bahasa Inggris","skor":85},{"mapel":"PJOK","skor":82},{"mapel":"Informatika","skor":85},{"mapel":"Prakarya","skor":91},{"mapel":"Bahasa Jawa","skor":91}]},
+      {"nisn":"0143026345","nis":"15175","nama":"MEISYA SAFIRA PUTRI ILMI","kelas":"7A","ranking":5,"rataRata":88.36,"sakit":1,"izin":0,"alpa":0,"kehadiran":"S:1 I:0 A:0","ekstra":[{"nama":"Public Speaking","nilai":"SB"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Menunjukkan perkembangan karakter yang sangat baik, terutama dalam hal kedisiplinan, kejujuran, dan kepedulian terhadap sesama. Semoga terus menjadi pribadi yang berakhlak mulia dan memberikan pengaruh positif bagi lingkungan.","nilai":[{"mapel":"PAI","skor":89},{"mapel":"PP","skor":93},{"mapel":"Bahasa Indonesia","skor":89},{"mapel":"Matematika","skor":87},{"mapel":"IPA","skor":92},{"mapel":"IPS","skor":88},{"mapel":"Bahasa Inggris","skor":86},{"mapel":"PJOK","skor":81},{"mapel":"Informatika","skor":82},{"mapel":"Prakarya","skor":93},{"mapel":"Bahasa Jawa","skor":92}]},
+      {"nisn":"0142139185","nis":"15177","nama":"MIKAYLA TARA KANAYA","kelas":"7A","ranking":26,"rataRata":83.36,"sakit":3,"izin":2,"alpa":0,"kehadiran":"S:3 I:2 A:0","ekstra":[{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Memiliki potensi untuk berkembang dengan baik. Perlu mengurangi kebiasaan overthinking, membangun pola pikir positif, serta meningkatkan semangat dan motivasi dalam belajar.","nilai":[{"mapel":"PAI","skor":83},{"mapel":"PP","skor":83},{"mapel":"Bahasa Indonesia","skor":86},{"mapel":"Matematika","skor":85},{"mapel":"IPA","skor":88},{"mapel":"IPS","skor":80},{"mapel":"Bahasa Inggris","skor":85},{"mapel":"PJOK","skor":80},{"mapel":"Informatika","skor":80},{"mapel":"Prakarya","skor":84},{"mapel":"Bahasa Jawa","skor":83}]},
+      {"nisn":"0136539740","nis":"15178","nama":"MOHD. AURELLIO RAFAEL ALVARO","kelas":"7A","ranking":24,"rataRata":84.09,"sakit":0,"izin":0,"alpa":0,"kehadiran":"S:0 I:0 A:0","ekstra":[{"nama":"Basket","nilai":"B"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Menunjukkan sikap sopan, rendah hati, dan menghargai orang lain. Diharapkan semakin berani mengekspresikan potensi diri dan berpartisipasi aktif dalam kegiatan bersama.","nilai":[{"mapel":"PAI","skor":84},{"mapel":"PP","skor":84},{"mapel":"Bahasa Indonesia","skor":87},{"mapel":"Matematika","skor":85},{"mapel":"IPA","skor":87},{"mapel":"IPS","skor":87},{"mapel":"Bahasa Inggris","skor":85},{"mapel":"PJOK","skor":81},{"mapel":"Informatika","skor":80},{"mapel":"Prakarya","skor":86},{"mapel":"Bahasa Jawa","skor":79}]},
+      {"nisn":"0137650972","nis":"15181","nama":"MUHAMMAD BARA ARINTO ZULIANO","kelas":"7A","ranking":16,"rataRata":85.18,"sakit":0,"izin":0,"alpa":0,"kehadiran":"S:0 I:0 A:0","ekstra":[{"nama":"Palang Merah Remaja","nilai":"B"},{"nama":"Badminton","nilai":"B"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Menunjukkan semangat dan antusiasme yang baik dalam lingkungan pertemanan. Perlu terus mengembangkan kedewasaan dalam bersikap, menjaga tutur kata, dan membiasakan perilaku yang positif terhadap sesama.","nilai":[{"mapel":"PAI","skor":83},{"mapel":"PP","skor":85},{"mapel":"Bahasa Indonesia","skor":85},{"mapel":"Matematika","skor":89},{"mapel":"IPA","skor":89},{"mapel":"IPS","skor":83},{"mapel":"Bahasa Inggris","skor":85},{"mapel":"PJOK","skor":81},{"mapel":"Informatika","skor":81},{"mapel":"Prakarya","skor":89},{"mapel":"Bahasa Jawa","skor":87}]},
+      {"nisn":"0137579542","nis":"15190","nama":"MUHAMMAD HASBI ADZKIYA","kelas":"7A","ranking":20,"rataRata":84.55,"sakit":0,"izin":0,"alpa":0,"kehadiran":"S:0 I:0 A:0","ekstra":[{"nama":"Futsal","nilai":"SB"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Memiliki kemampuan bergaul dan berinteraksi dengan baik. Diharapkan semakin mampu mengelola sikap dan perilaku, memahami perasaan orang lain, serta menjadi pribadi yang membawa suasana positif bagi lingkungan sekitar.","nilai":[{"mapel":"PAI","skor":87},{"mapel":"PP","skor":87},{"mapel":"Bahasa Indonesia","skor":88},{"mapel":"Matematika","skor":85},{"mapel":"IPA","skor":89},{"mapel":"IPS","skor":80},{"mapel":"Bahasa Inggris","skor":85},{"mapel":"PJOK","skor":80},{"mapel":"Informatika","skor":80},{"mapel":"Prakarya","skor":83},{"mapel":"Bahasa Jawa","skor":86}]},
+      {"nisn":"0139937722","nis":"15192","nama":"MUHAMMAD NAFIS AL FAYYAD","kelas":"7A","ranking":17,"rataRata":85.18,"sakit":3,"izin":2,"alpa":0,"kehadiran":"S:3 I:2 A:0","ekstra":[{"nama":"Badminton","nilai":"B"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Memiliki karakter yang tenang dan cenderung berhati-hati dalam berinteraksi. Perlu terus mengembangkan keterampilan sosial dan membangun rasa percaya diri dalam lingkungan pertemanan.","nilai":[{"mapel":"PAI","skor":86},{"mapel":"PP","skor":87},{"mapel":"Bahasa Indonesia","skor":85},{"mapel":"Matematika","skor":89},{"mapel":"IPA","skor":88},{"mapel":"IPS","skor":83},{"mapel":"Bahasa Inggris","skor":85},{"mapel":"PJOK","skor":80},{"mapel":"Informatika","skor":80},{"mapel":"Prakarya","skor":86},{"mapel":"Bahasa Jawa","skor":88}]},
+      {"nisn":"0135523593","nis":"15201","nama":"MUHAMMAD ZHAFRAN RAMADITYA","kelas":"7A","ranking":18,"rataRata":85.18,"sakit":2,"izin":0,"alpa":0,"kehadiran":"S:2 I:0 A:0","ekstra":[{"nama":"Robotic","nilai":"SB"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Menunjukkan sikap sopan, rendah hati, dan menghargai orang lain. Diharapkan semakin berani mengekspresikan potensi diri dan berpartisipasi aktif dalam kegiatan bersama.","nilai":[{"mapel":"PAI","skor":82},{"mapel":"PP","skor":82},{"mapel":"Bahasa Indonesia","skor":85},{"mapel":"Matematika","skor":88},{"mapel":"IPA","skor":95},{"mapel":"IPS","skor":82},{"mapel":"Bahasa Inggris","skor":85},{"mapel":"PJOK","skor":80},{"mapel":"Informatika","skor":83},{"mapel":"Prakarya","skor":86},{"mapel":"Bahasa Jawa","skor":89}]},
+      {"nisn":"0138586656","nis":"15233","nama":"QUEENA LALITA MAHESWARI","kelas":"7A","ranking":3,"rataRata":89.18,"sakit":0,"izin":0,"alpa":0,"kehadiran":"S:0 I:0 A:0","ekstra":[{"nama":"Basket","nilai":"SB"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Memiliki sikap rendah hati, sopan, dan mudah bekerja sama dengan orang lain. Menunjukkan kepedulian terhadap lingkungan serta mampu menjadi teman yang baik bagi sesama. Semoga terus menjadi teladan dalam kebaikan.","nilai":[{"mapel":"PAI","skor":87},{"mapel":"PP","skor":92},{"mapel":"Bahasa Indonesia","skor":91},{"mapel":"Matematika","skor":89},{"mapel":"IPA","skor":89},{"mapel":"IPS","skor":89},{"mapel":"Bahasa Inggris","skor":85},{"mapel":"PJOK","skor":81},{"mapel":"Informatika","skor":87},{"mapel":"Prakarya","skor":93},{"mapel":"Bahasa Jawa","skor":98}]},
+      {"nisn":"0139937476","nis":"15241","nama":"RAFARDHAN RIGEN AMANDEGANI","kelas":"7A","ranking":30,"rataRata":82.91,"sakit":1,"izin":0,"alpa":0,"kehadiran":"S:1 I:0 A:0","ekstra":[{"nama":"Pleton Inti","nilai":"SB"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Memiliki kepribadian yang tenang serta menunjukkan sikap menghargai orang lain. Tingkatkan keberanian untuk berinteraksi, bekerja sama, menyampaikan gagasan, dan semangat untuk belajar.","nilai":[{"mapel":"PAI","skor":81},{"mapel":"PP","skor":83},{"mapel":"Bahasa Indonesia","skor":85},{"mapel":"Matematika","skor":85},{"mapel":"IPA","skor":88},{"mapel":"IPS","skor":85},{"mapel":"Bahasa Inggris","skor":85},{"mapel":"PJOK","skor":80},{"mapel":"Informatika","skor":80},{"mapel":"Prakarya","skor":82},{"mapel":"Bahasa Jawa","skor":78}]},
+      {"nisn":"0142885132","nis":"15243","nama":"RAFFI NUR NAUFAL","kelas":"7A","ranking":22,"rataRata":84.27,"sakit":0,"izin":0,"alpa":0,"kehadiran":"S:0 I:0 A:0","ekstra":[{"nama":"Futsal","nilai":"SB"},{"nama":"Badminton","nilai":"B"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Memiliki sikap yang santun dan menghargai orang lain. Diharapkan semakin terbuka dalam berkomunikasi serta berani menjalin interaksi positif dengan teman-teman.","nilai":[{"mapel":"PAI","skor":86},{"mapel":"PP","skor":89},{"mapel":"Bahasa Indonesia","skor":85},{"mapel":"Matematika","skor":86},{"mapel":"IPA","skor":93},{"mapel":"IPS","skor":82},{"mapel":"Bahasa Inggris","skor":85},{"mapel":"PJOK","skor":80},{"mapel":"Informatika","skor":81},{"mapel":"Prakarya","skor":80},{"mapel":"Bahasa Jawa","skor":80}]},
+      {"nisn":"0131881218","nis":"15247","nama":"RAINAMEERA HERNINDA PRATISARA","kelas":"7A","ranking":1,"rataRata":90.18,"sakit":0,"izin":0,"alpa":0,"kehadiran":"S:0 I:0 A:0","ekstra":[{"nama":"Robotic","nilai":"SB"},{"nama":"Pleton Inti","nilai":"SB"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Memiliki komitmen yang baik dalam menjalankan kewajiban sebagai peserta didik. Menunjukkan sikap tekun, disiplin, dan bertanggung jawab dalam berbagai aktivitas. Pertahankan komitmen untuk terus berkembang.","nilai":[{"mapel":"PAI","skor":91},{"mapel":"PP","skor":94},{"mapel":"Bahasa Indonesia","skor":92},{"mapel":"Matematika","skor":89},{"mapel":"IPA","skor":94},{"mapel":"IPS","skor":89},{"mapel":"Bahasa Inggris","skor":85},{"mapel":"PJOK","skor":83},{"mapel":"Informatika","skor":87},{"mapel":"Prakarya","skor":92},{"mapel":"Bahasa Jawa","skor":96}]},
+      {"nisn":"0139782158","nis":"15258","nama":"RYUZAKI ZHIAN PRATAMA","kelas":"7A","ranking":19,"rataRata":85.09,"sakit":4,"izin":0,"alpa":0,"kehadiran":"S:4 I:0 A:0","ekstra":[{"nama":"Musik Band","nilai":"B"},{"nama":"Pandu Hisbul Wathan","nilai":"SB"}],"catatan":"Memiliki pribadi yang ceria dan aktif dalam menjalin interaksi dengan teman. Terus belajar mengembangkan sikap bijaksana dalam bergaul, menjaga kenyamanan bersama, serta membangun kebiasaan saling menghargai.","nilai":[{"mapel":"PAI","skor":88},{"mapel":"PP","skor":88},{"mapel":"Bahasa Indonesia","skor":86},{"mapel":"Matematika","skor":85},{"mapel":"IPA","skor":87},{"mapel":"IPS","skor":80},{"mapel":"Bahasa Inggris","skor":85},{"mapel":"PJOK","skor":83},{"mapel":"Informatika","skor":81},{"mapel":"Prakarya","skor":88},{"mapel":"Bahasa Jawa","skor":85}]}
+    ];
+
+    // Elemen DOM
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+    const errorMessage = document.getElementById("errorMessage");
+    const resultSection = document.getElementById("resultSection");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function hitungPredikat(rata) {
+      if (rata >= 90) return "A (Sangat Baik)";
+      if (rata >= 82) return "B (Baik)";
+      if (rata >= 75) return "C (Cukup)";
+      return "D (Perlu Bimbingan)";
+    }
+
+    function tampilkanHasil(siswa) {
+      errorMessage.classList.add("hidden");
+
+      document.getElementById("resNama").textContent = siswa.nama;
+      document.getElementById("resNisn").textContent = siswa.nisn + " | NIS: " + siswa.nis;
+      document.getElementById("resKelas").textContent = siswa.kelas;
+      document.getElementById("resRanking").textContent = "#" + siswa.ranking + " dari " + dataSiswa.length;
+      document.getElementById("resRata").textContent = siswa.rataRata.toFixed(2);
+      document.getElementById("resPredikat").textContent = hitungPredikat(siswa.rataRata);
+      document.getElementById("resHadir").textContent = siswa.kehadiran;
+      document.getElementById("resCatatan").textContent = "Catatan Wali Kelas: " + siswa.catatan;
+
+      // Rincian nilai 11 mapel
+      let adaRemidi = false;
+      const tbody = document.getElementById("resTableBody");
+      tbody.replaceChildren();
+
+      siswa.nilai.forEach((item, index) => {
+        const tuntas = item.skor >= KKM;
+        if (!tuntas) adaRemidi = true;
+
+        const tr = document.createElement("tr");
+
+        const tdNo = document.createElement("td");
+        tdNo.textContent = String(index + 1);
+
+        const tdMapel = document.createElement("td");
+        tdMapel.textContent = item.mapel;
+
+        const tdSkor = document.createElement("td");
+        tdSkor.textContent = String(item.skor);
+        tdSkor.style.fontWeight = "600";
+
+        const tdKet = document.createElement("td");
+        const badge = document.createElement("span");
+        badge.className = "pill " + (tuntas ? "status-tuntas" : "status-remidi");
+        badge.textContent = tuntas ? "Tuntas" : "Perlu Remidi";
+        tdKet.appendChild(badge);
+
+        tr.append(tdNo, tdMapel, tdSkor, tdKet);
+        tbody.appendChild(tr);
+      });
+
+      // Ekstrakurikuler
+      const ekstraBox = document.getElementById("resEkstra");
+      if (siswa.ekstra && siswa.ekstra.length > 0) {
+        ekstraBox.textContent = siswa.ekstra
+          .map((e) => e.nama + " (" + e.nilai + ")")
+          .join(" • ");
+      } else {
+        ekstraBox.textContent = "Tidak ada data ekstrakurikuler.";
+      }
+
+      const statusBadge = document.getElementById("resStatusBadge");
+      statusBadge.className = "status-badge " + (adaRemidi ? "status-remidi" : "status-tuntas");
+      statusBadge.textContent = adaRemidi ? "Tuntas Bersyarat (Ada Remidi)" : "Tuntas Semua Mapel";
+
+      resultSection.classList.remove("hidden");
+      resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const keyword = searchInput.value.trim();
+
+      if (!keyword) return;
+
+      const hasil = dataSiswa.find((s) => s.nisn === keyword);
+
+      if (!hasil) {
+        resultSection.classList.add("hidden");
+        errorMessage.textContent = "NISN tidak ditemukan. Pastikan 10 digit NISN yang dimasukkan sudah benar.";
+        errorMessage.classList.remove("hidden");
+        return;
+      }
+
+      tampilkanHasil(hasil);
+    });
+
+    resetBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      resultSection.classList.add("hidden");
+      errorMessage.classList.add("hidden");
+      searchInput.focus();
+    });
+  </script>
 </body>
 </html>
