@@ -1,2 +1,2 @@
-# asas7A
+# asas7a
 Pengumuman hasil belajar
