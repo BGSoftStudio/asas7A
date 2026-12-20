@@ -37,7 +37,7 @@
       background-color: var(--bg);
       background-image:
         linear-gradient(rgba(244, 247, 251, 0.45), rgba(244, 247, 251, 0.55)),
-        url('bg.jpeg'); /* Untuk Google Sites, ganti dengan link URL gambar direct atau hapus baris ini */
+        url('bg.jpeg'); 
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
@@ -82,7 +82,7 @@
       font-size: 1rem;
     }
 
-    /* Card (Glassmorphism ringan) */
+    /* Card */
     .card {
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
@@ -180,7 +180,7 @@
       font-weight: 500;
     }
 
-    /* Result Section */
+    /* Result */
     .result-card {
       animation: fadeIn 0.35s ease;
     }
@@ -321,7 +321,7 @@
       line-height: 1.65;
     }
 
-    /* Catatan Jadwal Libur */
+    /* Catatan */
     .holiday-card {
       background: linear-gradient(135deg, rgba(240, 253, 244, 0.95) 0%, rgba(255, 255, 255, 0.95) 100%);
       border: 1px solid #bbf7d0;
@@ -382,7 +382,7 @@
       font-size: 0.8rem;
     }
 
-    /* Responsif untuk layar HP */
+    /* Responsif */
     @media (max-width: 540px) {
       .search-form {
         flex-direction: column;
@@ -430,7 +430,7 @@
         <p id="errorMessage" class="error-message hidden" role="alert"></p>
       </section>
 
-      <!-- Area Hasil (Tampil setelah dicari) -->
+      <!-- Hasil -->
       <section id="resultSection" class="card result-card hidden" aria-live="polite">
         <div class="result-header">
           <div>
@@ -471,7 +471,7 @@
               </tr>
             </thead>
             <tbody id="resTableBody">
-              <!-- Diisi otomatis oleh JavaScript -->
+              <!--JavaScript -->
             </tbody>
           </table>
         </div>
@@ -489,9 +489,13 @@
         <div class="holiday-badge">📅 Informasi Penting</div>
         <h2 class="holiday-title">Catatan Jadwal Libur</h2>
         <p class="holiday-desc">
-          Libur sekolah dimulai tanggal <strong>21 Desember 2026</strong> sampai tanggal <strong>1 Januari 2027</strong>. 
-          Masuk kembali tanggal <strong>4 Januari 2027</strong>.
-        </p>
+            Libur sekolah dimulai tanggal <strong>21 Desember 2026</strong> sampai tanggal <strong>5 Januari 2027</strong>. 
+            Masuk kembali tanggal <strong>6 Januari 2027</strong>.
+          </p>
+          <ul class="holiday-list" style="text-align: left; padding-left: 20px;">
+            <li>Mohon pendampingan dan pengawasan orang tua selama liburan. Anak tidak keluar malam tanpa pendampingan orang tua.</li>
+            <li>Selama liburan anak agar melakukan kegiatan positif seperti membaca buku, berolahraga, membantu orang tua, dan mengurangi screen time.</li>
+          </ul>
         <p class="holiday-quote">
           “Tetap semangat belajar, jangan lupa sholat, dan selamat berlibur.”
         </p>
